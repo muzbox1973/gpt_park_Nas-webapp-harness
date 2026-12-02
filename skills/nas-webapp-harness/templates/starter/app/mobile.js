@@ -38,7 +38,7 @@ function mInit() {
 function mSetUi(v) { lsSet('ui', v); if (mApply()) { if (MOB.on) S.view = 'm:home'; window.scrollTo(0, 0); renderShell(); renderView(); } }
 
 // ─────────── 탭 ───────────
-const M_EMOJI = /^(\p{Extended_Pictographic}️?)\s*/u;
+const M_EMOJI = /^(\p{Extended_Pictographic}️?|☰)\s*/u;   // ☰ 는 이모지 속성이 아니라 따로 지정
 function mSplit(label) {
   const m = String(label).match(M_EMOJI);
   return m ? [m[1], label.slice(m[0].length)] : ['📋', String(label)];

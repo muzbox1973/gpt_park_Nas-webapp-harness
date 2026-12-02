@@ -37,10 +37,10 @@ body.mobile #mTabs {
 body.mobile #mTabs button {
   flex: 1 1 0; min-width: 0; height: 60px; border: 0; background: none; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  color: var(--mute); font-size: 11px;
+  color: var(--mute); font-size: 11px; padding: 0 2px;   /* 탭 5개(홈+3+더보기)에서도 글자가 잘리지 않게 */
 }
 body.mobile #mTabs .ic { font-size: 21px; line-height: 1; position: relative; }
-body.mobile #mTabs .tx { max-width: 100%; padding: 0 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+body.mobile #mTabs .tx { max-width: 100%; padding: 0 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 body.mobile #mTabs button.on { color: var(--brand); font-weight: 700; }
 body.mobile #mTabs .bd {
   position: absolute; top: -6px; left: 14px; min-width: 18px; padding: 1px 5px;

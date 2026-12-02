@@ -1,0 +1,35 @@
+{
+  "app": { "slug": "pms", "title": "프로젝트 일정 관리", "devPort": 8771, "demoPort": 8786, "requireName": true },
+  "defaults": {
+    "teams": [
+      { "id": "plan",   "name": "기획팀",   "div": "서비스본부" },
+      { "id": "design", "name": "디자인팀", "div": "서비스본부" },
+      { "id": "dev",    "name": "개발팀",   "div": "기술본부" },
+      { "id": "qa",     "name": "QA팀",     "div": "기술본부" }
+    ]
+  },
+  "collections": {
+    "tasks": {
+      "label": "WBS 작업",
+      "ownerField": "teamId",
+      "titleField": "name",
+      "sort": "start",
+      "listColumns": ["project", "wbs", "name", "kind", "status", "teamId", "owner", "start", "end", "progress"],
+      "fields": [
+        { "key": "project",  "label": "프로젝트", "type": "select", "required": true, "options": ["쇼핑몰 리뉴얼", "모바일 앱 2.0", "예약 시스템 구축"] },
+        { "key": "wbs",      "label": "WBS",      "type": "text",   "required": true, "max": 20 },
+        { "key": "name",     "label": "작업명",   "type": "text",   "required": true, "max": 120 },
+        { "key": "kind",     "label": "구분",     "type": "select", "options": ["작업", "단계", "마일스톤"] },
+        { "key": "status",   "label": "상태",     "type": "select", "options": ["대기", "진행", "검토", "완료"] },
+        { "key": "priority", "label": "중요도",   "type": "select", "options": ["보통", "높음", "긴급"] },
+        { "key": "teamId",   "label": "담당팀",   "type": "team",   "required": true },
+        { "key": "owner",    "label": "담당자",   "type": "text",   "max": 40 },
+        { "key": "start",    "label": "시작일",   "type": "date" },
+        { "key": "end",      "label": "종료일",   "type": "date",   "required": true },
+        { "key": "progress", "label": "진척률(%)", "type": "number" },
+        { "key": "detail",   "label": "내용",     "type": "longtext", "max": 3000 },
+        { "key": "files",    "label": "첨부",     "type": "files" }
+      ]
+    }
+  }
+}

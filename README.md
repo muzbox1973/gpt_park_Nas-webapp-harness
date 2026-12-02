@@ -25,7 +25,7 @@
 
 ### 스크린샷
 
-시작 골격(`templates/starter/`)을 하네스의 가상 데이터로 실행한 화면입니다. 팀·이름·업무·프로젝트는 모두 가상 값이고, 휴대폰 화면은 iPhone 에뮬레이션으로 찍었습니다(예시 1은 `tools/mobile_check.py` 결과).
+시작 골격(`templates/starter/`)을 하네스의 가상 데이터로 실행한 화면입니다. 팀·이름·업무·프로젝트는 모두 가상 값이고, 휴대폰 화면은 iPhone 에뮬레이션으로 찍었습니다.
 
 #### 예시 1 — 업무 요청 관리 (골격 기본 스키마)
 
@@ -48,18 +48,22 @@
 </tr>
 </table>
 
-#### 예시 2 — 프로젝트 관리 (`schema.json` 만 교체)
+#### 예시 2 — 프로젝트 일정 관리: 마일스톤 · WBS 간트 · 칸반 (IT 서비스 회사)
 
-코드 수정 없이 [`examples/project-management/schema.json`](examples/project-management/schema.json) 하나만 바꿔 만든 화면입니다. 단계 · 상태 · 진척률 · PM · 일정 · 참여 팀 · 리스크 필드와 메모(진행사항)가 그대로 동작합니다.
+골격에 [`schema.json`](examples/project-schedule/schema.json) 과 앱 고유 화면 [`schedule.js`](examples/project-schedule/schedule.js) 두 파일만 더해 만든 화면입니다. 서버 코드는 고치지 않았습니다. 자세한 내용은 [`examples/project-schedule`](examples/project-schedule/) 을 보세요.
 
-![프로젝트 관리 — PC 목록](docs/screenshots/pm-pc-list.png)
+**📅 일정 — 마일스톤 카드(D-day) + WBS 간트 차트** (단계 요약 막대 · 진척률 막대 · ◆ 마일스톤 · 오늘 선 · 지연 표시)
 
-![프로젝트 관리 — PC 상세·메모](docs/screenshots/pm-pc-detail.png)
+![마일스톤·WBS 간트](docs/screenshots/ps-gantt.png)
+
+**🗂 칸반 — 대기 · 진행 · 검토 · 완료** (카드를 끌어 놓으면 상태 변경, 권한은 서버가 판단)
+
+![칸반 보드](docs/screenshots/ps-kanban.png)
 
 <table>
 <tr>
-<td align="center"><img src="docs/screenshots/pm-mobile-list.png" width="200"><br><sub>휴대폰 — 프로젝트 목록</sub></td>
-<td align="center"><img src="docs/screenshots/pm-mobile-detail.png" width="200"><br><sub>휴대폰 — 진행사항 메모</sub></td>
+<td align="center"><img src="docs/screenshots/ps-mobile-gantt.png" width="200"><br><sub>휴대폰 — 마일스톤 · 일정 막대</sub></td>
+<td align="center"><img src="docs/screenshots/ps-mobile-kanban.png" width="200"><br><sub>휴대폰 — 칸반(상태별 카드)</sub></td>
 </tr>
 </table>
 
@@ -108,7 +112,7 @@ skills/nas-webapp-harness/
 ├── tools/                   static_checks.py · parity_test.py · mobile_check.py
 ├── checks/                  검증 체크리스트 A~F · 오류 복구표
 └── tests/test-plan.md       실행한 검증 기록 · 테스트 시나리오
-examples/project-management/ 프로젝트 관리 예시 schema.json
+examples/project-schedule/   일정 관리 예시 (schema.json · 간트·칸반 화면 · 가상 데이터)
 docs/screenshots/            README 스크린샷
 ```
 
@@ -151,7 +155,7 @@ Editing `schema.json` alone gives a working app with list, create/edit, detail +
 
 ### Screenshots
 
-The starter template (`templates/starter/`) running with the harness's demo data. All teams, names, tasks and projects are fictional; mobile shots use iPhone emulation (Example 1 comes from `tools/mobile_check.py`).
+The starter template (`templates/starter/`) running with the harness's demo data. All teams, names, tasks and projects are fictional; mobile shots use iPhone emulation.
 
 #### Example 1 — Work requests (starter schema)
 
@@ -174,18 +178,22 @@ The starter template (`templates/starter/`) running with the harness's demo data
 </tr>
 </table>
 
-#### Example 2 — Project management (only `schema.json` swapped)
+#### Example 2 — Project schedule: milestones · WBS Gantt · Kanban (IT services company)
 
-Built without code changes by replacing a single file, [`examples/project-management/schema.json`](examples/project-management/schema.json). Stage, health, progress, PM, schedule, partner teams, risk fields and progress notes all work out of the box.
+Built by adding just two files to the starter: [`schema.json`](examples/project-schedule/schema.json) and a custom view, [`schedule.js`](examples/project-schedule/schedule.js). No server code was changed. See [`examples/project-schedule`](examples/project-schedule/) for details.
 
-![Project management — PC list](docs/screenshots/pm-pc-list.png)
+**📅 Schedule — milestone cards (D-day) + WBS Gantt chart** (phase summary bars · progress bars · ◆ milestones · today line · overdue marking)
 
-![Project management — PC detail and notes](docs/screenshots/pm-pc-detail.png)
+![Milestones and WBS Gantt](docs/screenshots/ps-gantt.png)
+
+**🗂 Kanban — To do · In progress · Review · Done** (drag a card to change its status; permissions are enforced by the server)
+
+![Kanban board](docs/screenshots/ps-kanban.png)
 
 <table>
 <tr>
-<td align="center"><img src="docs/screenshots/pm-mobile-list.png" width="200"><br><sub>Mobile — project list</sub></td>
-<td align="center"><img src="docs/screenshots/pm-mobile-detail.png" width="200"><br><sub>Mobile — progress notes</sub></td>
+<td align="center"><img src="docs/screenshots/ps-mobile-gantt.png" width="200"><br><sub>Mobile — milestones and schedule bars</sub></td>
+<td align="center"><img src="docs/screenshots/ps-mobile-kanban.png" width="200"><br><sub>Mobile — Kanban cards by status</sub></td>
 </tr>
 </table>
 
