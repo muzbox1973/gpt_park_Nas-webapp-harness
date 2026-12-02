@@ -23,6 +23,29 @@
 
 `schema.json` 만 바꿔도 목록 · 등록/수정 · 상세+메모 · 엑셀 저장/일괄 등록 · 접속 기록 · 사용 이력 · 관리자 화면 · **휴대폰 전용 화면**이 있는 앱이 바로 동작합니다.
 
+### 스크린샷
+
+시작 골격(`templates/starter/`)을 하네스의 가상 데이터로 실행한 화면입니다. 팀·이름·업무는 모두 가상 값이고, 휴대폰 화면은 `tools/mobile_check.py` 가 iPhone 에뮬레이션으로 찍은 것입니다.
+
+**PC — 목록 화면**
+
+![PC 목록 화면](docs/screenshots/pc-list.png)
+
+**휴대폰 — 자동 전환되는 전용 화면**
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/mobile-login.png" width="200"><br><sub>접속</sub></td>
+<td align="center"><img src="docs/screenshots/mobile-home.png" width="200"><br><sub>홈 요약</sub></td>
+<td align="center"><img src="docs/screenshots/mobile-list.png" width="200"><br><sub>카드 목록</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/mobile-detail.png" width="200"><br><sub>상세</sub></td>
+<td align="center"><img src="docs/screenshots/mobile-form.png" width="200"><br><sub>등록</sub></td>
+<td align="center"><img src="docs/screenshots/mobile-audit.png" width="200"><br><sub>사용 이력(관리자)</sub></td>
+</tr>
+</table>
+
 ### 작업 흐름
 
 ```
@@ -106,6 +129,29 @@ Five agents (spec · backend · frontend · independent QA · packager) split th
 | App definition | One `api/schema.json`, read by PHP, Python and the frontend |
 
 Editing `schema.json` alone gives a working app with list, create/edit, detail + notes, Excel export/bulk import, access log, audit history, admin screen and a **dedicated mobile UI**.
+
+### Screenshots
+
+The starter template (`templates/starter/`) running with the harness's demo data. All teams, names and tasks are fictional; the mobile shots were taken by `tools/mobile_check.py` with iPhone emulation.
+
+**PC — list view**
+
+![PC list view](docs/screenshots/pc-list.png)
+
+**Mobile — dedicated UI, switched automatically**
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/mobile-login.png" width="200"><br><sub>Sign-in</sub></td>
+<td align="center"><img src="docs/screenshots/mobile-home.png" width="200"><br><sub>Home summary</sub></td>
+<td align="center"><img src="docs/screenshots/mobile-list.png" width="200"><br><sub>Card list</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/screenshots/mobile-detail.png" width="200"><br><sub>Detail</sub></td>
+<td align="center"><img src="docs/screenshots/mobile-form.png" width="200"><br><sub>Create</sub></td>
+<td align="center"><img src="docs/screenshots/mobile-audit.png" width="200"><br><sub>Audit history (admin)</sub></td>
+</tr>
+</table>
 
 ### Workflow
 
