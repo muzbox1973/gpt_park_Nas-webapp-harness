@@ -1,7 +1,8 @@
 {
   "name": "gpt-park-nas-webapp-harness",
   "owner": {
-    "name": "muzbox (GPT PARK)"
+    "name": "GPT PARK",
+    "url": "https://gptparkai.com/"
   },
   "plugins": [
     {

@@ -2,6 +2,8 @@
 
 [한국어](#한국어) · [English](#english)
 
+**개발 / Developer: GPT PARK** — [YouTube @AIFACT-GPTPARK](https://www.youtube.com/@AIFACT-GPTPARK) · [공식 사이트 / Website gptparkai.com](https://gptparkai.com/)
+
 ---
 
 ## 한국어
@@ -74,9 +76,15 @@ skills/nas-webapp-harness/
 - 시작 골격의 검증(PHP↔Python 37단계 동등성 · 정적 점검 · ZIP 빌드 · 휴대폰 화면 점검)은 실행 기록이 `tests/test-plan.md` 에 있습니다. 에이전트 5개가 앱 하나를 끝까지 만드는 전체 시나리오는 아직 실행 기록이 없습니다.
 - 사내 네트워크용 앱을 전제로 합니다. 인터넷에 공개하려면 별도 보안 검토가 필요합니다.
 
+### 개발자
+
+**GPT PARK**
+- 유튜브: https://www.youtube.com/@AIFACT-GPTPARK
+- 공식 사이트: https://gptparkai.com/
+
 ### 라이선스
 
-[MIT](LICENSE) © 2026 muzbox (GPT PARK)
+[MIT](LICENSE) © 2026 GPT PARK
 
 ---
 
@@ -136,6 +144,12 @@ cp -r gpt_park_Nas-webapp-harness/skills/nas-webapp-harness ~/.claude/skills/
 - Validation of the starter template is recorded in `tests/test-plan.md`. The full five-agent scenario has not yet been run end to end.
 - Designed for apps on an internal network. Exposing them to the internet needs a separate security review.
 
+### Developer
+
+**GPT PARK**
+- YouTube: https://www.youtube.com/@AIFACT-GPTPARK
+- Website: https://gptparkai.com/
+
 ### License
 
-[MIT](LICENSE) © 2026 muzbox (GPT PARK)
+[MIT](LICENSE) © 2026 GPT PARK
