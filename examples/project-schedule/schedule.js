@@ -28,7 +28,7 @@
 .g-row{display:flex;min-width:max-content;border-bottom:1px solid var(--line)}
 .g-row.head{position:sticky;top:0;z-index:3;background:#f8f9fb}
 .g-row.proj{background:#f1f5fb;font-weight:700}
-.g-l{position:sticky;left:0;z-index:2;flex:none;width:430px;display:grid;grid-template-columns:52px 1fr 64px 44px;gap:6px;align-items:center;padding:6px 10px;background:inherit;border-right:1px solid var(--line);background-color:#fff;cursor:pointer}
+.g-l{position:sticky;left:0;z-index:2;flex:none;width:470px;display:grid;grid-template-columns:44px 1fr 96px 46px;gap:6px;align-items:center;padding:6px 10px;background:inherit;border-right:1px solid var(--line);background-color:#fff;cursor:pointer}
 .g-row.head .g-l,.g-row.proj .g-l{background-color:inherit}
 .g-row.head .g-l{background:#f8f9fb;font-weight:600;color:#374151;cursor:default}
 .g-row.proj .g-l{background:#f1f5fb}
@@ -135,7 +135,7 @@ body.mobile .sch-m-ms .m span{font-size:12px;color:var(--mute)}
     if (!isFinite(lo)) { lo = todayN() - 14; hi = todayN() + 60; }
     lo -= ((new Date(lo * DAY).getUTCDay() + 6) % 7) + 7;   // 월요일부터, 1주 여유
     hi += 14;
-    PX = Math.max(6, Math.min(18, Math.floor((Math.min(main.clientWidth || 1200, 1400) - 470) / (hi - lo + 1))));
+    PX = Math.max(6, Math.min(18, Math.floor((Math.min(main.clientWidth || 1200, 1400) - 510) / (hi - lo + 1))));
     const W = (hi - lo + 1) * PX, x = n => (n - lo) * PX, tn = todayN();
     let head = '';
     for (let n = lo; n <= hi; n++) {
@@ -170,7 +170,7 @@ body.mobile .sch-m-ms .m span{font-size:12px;color:var(--mute)}
         ${groups.map(([p, list]) => `<div class="g-row proj"><div class="g-l"><span></span><span class="nm">📁 ${esc(p)}</span><span></span><span></span></div><div class="g-t" style="${grid};height:30px">${today}</div></div>${list.map(line).join('')}`).join('') || '<div class="empty">작업이 없습니다</div>'}
       </div></div>`;
     bindTop(main, gantt);
-    const g = $('.gantt', main); if (g && tn >= lo && x(tn) + 430 > g.clientWidth - 80) g.scrollLeft = Math.max(0, x(tn) - 520);   // 오늘이 화면 밖일 때만 오늘 근처로
+    const g = $('.gantt', main); if (g && tn >= lo && x(tn) + 470 > g.clientWidth - 80) g.scrollLeft = Math.max(0, x(tn) - 520);   // 오늘이 화면 밖일 때만 오늘 근처로
   }
   function ganttMobile(main) {
     const rs = rows();

@@ -1,33 +1,65 @@
 # GPT PARK NAS Webapp Harness (v2)
 
-[한국어](#한국어) · [English](#english)
+**한국어** · [English](README.en.md)
 
-**개발 / Developer: GPT PARK** — [YouTube @AIFACT-GPTPARK](https://www.youtube.com/@AIFACT-GPTPARK) · [공식 사이트 / Website gptparkai.com](https://gptparkai.com/)
+**개발: GPT PARK** — [YouTube @AIFACT-GPTPARK](https://www.youtube.com/@AIFACT-GPTPARK) · [공식 사이트 gptparkai.com](https://gptparkai.com/)
+
+엑셀 양식과 업무 지침을 주면 **사내 업무 웹앱**을 만들고, **시놀로지 NAS** 에 Docker 없이 올릴 ZIP 까지 만들어 주는 Claude 스킬(플러그인)입니다.
+에이전트 5개(명세 · 서버 · 화면 · 독립 검증 · 배포)가 일을 나누고, 사람이 세 번 승인합니다. 완성된 앱은 **회사 안의 NAS 에서만** 돌아가고, 데이터도 NAS 밖으로 나가지 않습니다.
 
 ---
 
-## 한국어
+## 목차
 
-업무 지침과 엑셀·양식을 넣으면 **사내 업무 웹앱**을 만들고, **시놀로지 NAS** 에 Docker 없이 올릴 ZIP 까지 만드는 Claude 스킬(플러그인)입니다.
-에이전트 5개(명세 · 서버 · 화면 · 독립 검증 · 배포)가 나눠 일하고, 사람이 세 번 승인합니다.
+1. [이런 분께 맞습니다](#1-이런-분께-맞습니다)
+2. [만들어지는 앱](#2-만들어지는-앱)
+3. [스크린샷](#3-스크린샷)
+4. [사내 NAS 운영의 보안 · 운영 장점](#4-사내-nas-운영의-보안--운영-장점)
+5. [동작 방식 — 에이전트 5개와 승인 3번](#5-동작-방식--에이전트-5개와-승인-3번)
+6. [요청 프롬프트 예시](#6-요청-프롬프트-예시)
+7. [설치](#7-설치)
+8. [빠른 시작 — 로컬 실행에서 NAS 배포까지](#8-빠른-시작--로컬-실행에서-nas-배포까지)
+9. [요구사항](#9-요구사항)
+10. [폴더 구성](#10-폴더-구성)
+11. [자주 묻는 질문](#11-자주-묻는-질문)
+12. [한계와 주의 사항](#12-한계와-주의-사항)
 
-### 만들어지는 앱
+---
+
+## 1. 이런 분께 맞습니다
+
+- 팀마다 엑셀 파일을 메일로 주고받으며 취합하고 있다
+- 고객사 보안 계약이나 사내 규정 때문에 **외부 클라우드 SaaS 에 업무 데이터를 올릴 수 없다**
+- 사내에 시놀로지 NAS 는 있는데, 서버 · DB 를 따로 운영할 인력은 없다
+- 외주 없이 직접 사내 앱을 만들고 싶지만, 보안 · 백업 · 권한 같은 기본기를 빠뜨릴까 걱정된다
+
+## 2. 만들어지는 앱
 
 | 구성 | 내용 |
 |---|---|
-| 화면 | 빌드 과정 없는 HTML/JavaScript — 파일을 고치고 새로고침하면 반영 |
-| 서버 | PHP 파일 하나 (`api/app.php`) — Docker · DB 없음 |
-| 저장 | `data/*.json` — 파일 잠금, 저장마다 자동 백업(파일별 30개) |
-| 로컬 테스트 | `dev_server.py` — Python 표준 라이브러리만, PHP 와 같은 요청·응답 규약 |
+| 화면 | 빌드 과정 없는 HTML/JavaScript — 파일을 고치고 새로고침하면 바로 반영 |
+| 서버 | PHP 파일 하나 (`api/app.php`) — Docker · DB 없음, 시놀로지 Web Station 에 파일만 올림 |
+| 저장 | `data/*.json` — 파일 잠금으로 동시 저장 보호, 저장할 때마다 자동 백업(파일별 30개) |
+| 로컬 테스트 | `dev_server.py` — Python 표준 라이브러리만 사용, PHP 와 같은 요청 · 응답 규약 |
 | 앱 정의 | `api/schema.json` 한 파일 — PHP · Python · 화면이 함께 읽음 |
 
-`schema.json` 만 바꿔도 목록 · 등록/수정 · 상세+메모 · 엑셀 저장/일괄 등록 · 접속 기록 · 사용 이력 · 관리자 화면 · **휴대폰 전용 화면**이 있는 앱이 바로 동작합니다.
+`schema.json` 만 바꿔도 아래 기능이 모두 있는 앱이 바로 동작합니다.
 
-### 스크린샷
+- 목록(검색 · 필터 · 정렬 · 내 팀만) · 등록/수정 · 상세 + 메모(진행사항)
+- 엑셀 저장 · 엑셀 일괄 등록(머리글 = 필드 이름)
+- 팀 단위 접속(팀 비밀번호 선택) · 관리자 모드
+- 접속 기록 · 사용 이력(누가 언제 무엇을 바꿨는지, 수정 전 → 후, 삭제된 내용)
+- 첨부 파일 · 1분 자동 동기화(입력 중에는 화면을 다시 그리지 않음)
+- **휴대폰 전용 화면** — 폭 820px 이하이거나 휴대폰이면 자동 전환(하단 탭 · 카드 목록 · 전체 화면 창 · 뒤로가기로 창 닫기)
 
-시작 골격(`templates/starter/`)을 하네스의 가상 데이터로 실행한 화면입니다. 팀·이름·업무·프로젝트는 모두 가상 값이고, 휴대폰 화면은 iPhone 에뮬레이션으로 찍었습니다.
+필드 종류: 글자 · 긴 글 · 날짜 · 숫자 · 선택 · 다중 선택 · 팀 · 예/아니오 · 첨부.
+간트 차트 · 칸반 · 대시보드 · 리포트처럼 골격에 없는 화면은 `app/<화면>.js` 로 추가합니다(아래 예시 2).
 
-#### 예시 1 — 업무 요청 관리 (골격 기본 스키마)
+## 3. 스크린샷
+
+화면 속 팀 · 이름 · 업무 · 프로젝트는 모두 가상 값입니다. 휴대폰 화면은 iPhone 에뮬레이션으로 찍었습니다.
+
+### 예시 1 — 업무 요청 관리 (골격 기본 스키마)
 
 **PC — 목록 화면**
 
@@ -48,13 +80,13 @@
 </tr>
 </table>
 
-#### 예시 2 — 프로젝트 일정 관리: 마일스톤 · WBS 간트 · 칸반 (IT 서비스 회사)
+### 예시 2 — 프로젝트 일정 관리: 마일스톤 · WBS 간트 · 칸반 (IT 서비스 회사)
 
-골격에 [`schema.json`](examples/project-schedule/schema.json) 과 앱 고유 화면 [`schedule.js`](examples/project-schedule/schedule.js) 두 파일만 더해 만든 화면입니다. 서버 코드는 고치지 않았습니다. 자세한 내용은 [`examples/project-schedule`](examples/project-schedule/) 을 보세요.
+골격에 [`schema.json`](examples/project-schedule/schema.json) 과 앱 고유 화면 [`schedule.js`](examples/project-schedule/schedule.js) 두 파일만 더했습니다. 서버 코드는 고치지 않았습니다. 자세한 내용은 [`examples/project-schedule`](examples/project-schedule/) 을 보세요.
 
 **📅 일정 — 마일스톤 카드(D-day) + WBS 간트 차트** (단계 요약 막대 · 진척률 막대 · ◆ 마일스톤 · 오늘 선 · 지연 표시)
 
-![마일스톤·WBS 간트](docs/screenshots/ps-gantt.png)
+![마일스톤 · WBS 간트](docs/screenshots/ps-gantt.png)
 
 **🗂 칸반 — 대기 · 진행 · 검토 · 완료** (카드를 끌어 놓으면 상태 변경, 권한은 서버가 판단)
 
@@ -67,16 +99,182 @@
 </tr>
 </table>
 
-### 작업 흐름
+## 4. 사내 NAS 운영의 보안 · 운영 장점
+
+### 4-1. 왜 사내 NAS 인가
+
+| 관점 | 외부 클라우드 SaaS · 노코드 도구 | 이 하네스로 만든 사내 NAS 앱 |
+|---|---|---|
+| 데이터 위치 | 외부 업체 서버 | **회사 NAS 의 `data/` 폴더** — 회사 밖으로 나가지 않음 |
+| 접속 범위 | 인터넷 어디서나(계정만 있으면) | **사내망(사내 와이파이 포함)에서만** — NAS 를 외부에 열지 않는 한 |
+| 고객사 보안 계약 | 외부 클라우드 사용 금지 조항과 충돌할 수 있음 | 사내 설비 안에서 운영 |
+| 운영 중 AI · 외부 API 호출 | 서비스마다 다름 | **없음** — 완성된 앱은 AI 를 부르지 않음(서버 코드에 외부 호출 없음) |
+| 계정 관리 | 사용자별 유료 계정 · 외부 인증 | 팀 단위 접속 + 관리자, 외부 인증 없음 |
+| 비용 | 사용자 수 × 월 구독 | NAS 가 있다면 추가 비용 거의 없음 |
+| 데이터 반출 · 이전 | 업체 내보내기 기능에 의존 | `data/` 폴더를 통째로 복사하면 끝 (JSON 파일) |
+| 서비스 종료 위험 | 업체 정책에 따름 | 파일이 회사에 남음 |
+
+### 4-2. 앱에 기본으로 들어 있는 보안 장치 (코드 기준)
+
+| 장치 | 내용 |
+|---|---|
+| 비밀번호 해시 저장 | 관리자 · 팀 비밀번호는 **PBKDF2-SHA256(100,000회) 해시만** 저장. 관리자 비밀번호는 사람이 `set_admin_password.py` 로 직접 정하며(8자 이상), 에이전트에게 알려 주지 않음 |
+| 서명 토큰 | 접속 토큰은 HMAC-SHA256 서명. 비밀번호를 바꾸면 저장된 자동 접속이 모두 무효화 |
+| 서버 쪽 권한 판단 | 팀 사용자는 자기 팀 항목만 수정 · 삭제, 등록팀 변경은 관리자만 — 화면 숨김이 아니라 서버가 거부 |
+| 사용 이력 | 등록 · 수정(전 → 후) · 삭제(삭제된 내용 전체)를 `audit.json` 에 기록, 관리자만 조회 |
+| 접속 기록 | 팀 · 이름 기록, IP · 브라우저 정보는 관리자에게만 표시 |
+| 동시 수정 보호 | 파일 잠금(flock) + 수정 충돌 감지(다른 사람이 먼저 고쳤으면 저장 거부) |
+| 자동 백업 | 저장 직전 상태를 파일별 30개까지 보관 |
+| 데이터 폴더 차단 | `data/` 는 웹으로 직접 열 수 없음(`.htaccess`), 모든 조회는 API 경유 |
+| 첨부 파일 | 실행 파일 확장자(php · exe · js · html · svg 등) 업로드 차단, 25MB 한도(`.user.ini`), 다운로드는 API 경유 + 경로 조작 차단 |
+| 화면 출력 | 사용자가 입력한 값은 모두 이스케이프(XSS 방지) |
+| 관리 파일 노출 방지 | `.txt .md .py .bat .zip` 등은 웹 열람 차단, 설치 가이드 · README 는 NAS 에 올리지 않음 |
+| 테스트 · 운영 분리 | 테스트는 별도 폴더(`<앱>-test/`) · 별도 데이터 · 별도 비밀키, 화면에 `TEST` 표시 |
+| 운영 데이터 보호 | 업데이트 ZIP 에는 `data/` 가 없어서 업데이트하다 운영 데이터를 덮어쓰지 않음 |
+
+### 4-3. 만드는 과정의 안전장치
+
+- **에이전트는 NAS 에 접속하지 않습니다.** ZIP 과 설치 안내까지만 만들고, 업로드 · 권한 설정은 사람이 합니다.
+- **사람 승인 3번** — 명세 확정, 검증 결과 수용, 운영 배포. 승인 없이 다음 단계로 넘어가지 않습니다.
+- **독립 검증 에이전트** — 만든 에이전트와 분리된 검토자가 점검을 직접 다시 실행합니다. 실행하지 않은 점검은 "통과"라고 쓰지 않습니다.
+- 개인정보 필드 추가, 운영 데이터 형식 변경, Docker · DB 같은 표준 밖 기술 도입은 사람이 결정합니다.
+
+### 4-4. 알아두실 점 · 권장 설정
+
+- **조회는 사내망 안에서 열려 있습니다.** 쓰기(등록 · 수정 · 삭제)는 팀 접속과 권한을 확인하지만, 데이터 조회 API 는 로그인 없이 응답합니다. 기밀 등급 데이터라면 NAS 방화벽에서 접속 IP 를 제한하거나 조회 인증을 추가하세요.
+- **HTTPS 권장** — Web Station 기본은 HTTP 입니다. DSM 에서 인증서를 설정해 사내에서도 HTTPS 로 쓰는 것을 권장합니다.
+- **엑셀 기능은 CDN 을 씁니다**(SheetJS). 사용자 PC 가 인터넷에 못 나가는 환경이면 라이브러리를 `app/lib/` 에 넣는 방식으로 바꾸세요.
+- **만드는 단계에서는 Claude 가 자료를 봅니다.** 운영 앱은 AI 를 쓰지 않지만, 설계할 때 넘긴 엑셀은 Claude 에 전달됩니다. 실제 데이터 대신 **머리글과 가상 · 비식별 샘플 행**만 넘기는 것을 권장합니다.
+- 이 하네스는 보안 인증을 대신하지 않습니다. 회사 보안 담당과 함께 NAS 접근 정책과 백업(Hyper Backup 등)을 정하세요.
+
+## 5. 동작 방식 — 에이전트 5개와 승인 3번
 
 ```
-지침 + 엑셀 → ① 명세·설계 → [승인①] → ② 서버 ∥ ③ 화면 → ④ 독립 검증 → [승인②]
-          → ⑤ 테스트 ZIP → (사람이 테스트 NAS 에서 사용) → [승인③] → ⑤ 운영 ZIP
+지침 + 엑셀 → ① 명세 · 설계 → [승인 ①] → ② 서버 ∥ ③ 화면 → ④ 독립 검증 → [승인 ②]
+           → ⑤ 테스트 ZIP → (사람이 테스트 NAS 에서 사용) → [승인 ③] → ⑤ 운영 ZIP
 ```
 
-관리자 비밀번호 설정, NAS 업로드, SSH 권한 설정은 **사람이 직접** 합니다. 에이전트는 NAS 에 접속하지 않습니다.
+| 단계 | 에이전트 | 하는 일 | 지켜야 할 것 |
+|---|---|---|---|
+| ① | 명세 · 설계 | 엑셀을 직접 열어 보고 `app-spec.md` 와 `schema.json` 작성 | 자료에 없는 값은 `[가정]` 으로 표시, 질문은 한 번에 4개까지 |
+| ② | 서버 | `app.php` 와 `dev_server.py` 를 항상 함께 수정 | 한쪽만 고치지 않음, 오류 응답도 HTTP 200 |
+| ③ | 화면 | 앱 고유 화면 · 휴대폰 화면 · 사용자 매뉴얼 | 모든 값 이스케이프, 빌드 도구 금지 |
+| ④ | 독립 검증 | 점검을 직접 다시 실행하고 통과 / 조건부 / 불합격 판정 | 코드를 고치지 않음, 못 한 점검은 "미검증" |
+| ⑤ | 배포 | 가상 데이터 · 설치 가이드 · ZIP(테스트 · 운영, 업데이트 · 최초설치) | NAS 에 직접 올리지 않음 |
 
-### 설치
+필드 한두 개 추가 같은 작은 변경은 **간단 수정 모드**로 처리합니다(한 에이전트가 고치고 QA 가 바뀐 부분만 재검증).
+
+**자동 점검 도구**
+
+| 도구 | 점검 내용 |
+|---|---|
+| `tools/static_checks.py` | 아키텍처 규칙(R1~R30) 위반 — 필수 파일, schema 오류, HTTP 4xx 사용, 이스케이프 누락, 비밀번호 평문, 휴대폰 규칙 등 |
+| `tools/parity_test.py` | PHP 와 Python 서버에 같은 37단계 시나리오(로그인 · 권한 · 충돌 · 메모 · 첨부 · 일괄 등록 · 이력)를 보내 응답 비교 |
+| `tools/mobile_check.py` | iPhone · Android 에뮬레이션 — 가로 스크롤 · 입력 글자 16px · 누르는 영역 44px · 뒤로가기 · PC 화면 회귀 |
+
+## 6. 요청 프롬프트 예시
+
+스킬을 설치한 뒤 Claude 에게 평소처럼 요청하면 됩니다. "사내 NAS 웹앱", "work_review 처럼", "이 엑셀로 사내 앱", "NAS 에 올릴 웹앱", "시놀로지 웹 배포 앱", "사내 관리 앱 만들어줘" 같은 표현이 들어가면 이 스킬이 쓰입니다.
+
+**잘 쓰는 요령** — ① 무엇을 관리하는지 ② 누가(팀 · 역할) 쓰는지 ③ 기존 엑셀 · 양식(첨부) ④ 휴대폰 사용 여부 ⑤ 필요한 화면(간트 · 칸반 · 대시보드 등)을 함께 적으면 질문이 줄어듭니다. 빠진 정보는 명세 단계에서 한 번에 최대 4개까지 묻습니다.
+
+### 6-1. 새 앱 — 엑셀 · 양식이 있을 때
+
+```text
+첨부한 '설비점검일지.xlsx' 로 사내 NAS 웹앱 만들어줘.
+생산기술팀 · 보전팀이 설비별로 일상 점검 결과(OX)를 입력하고, 이상 항목은 메모로 조치 내용을 남기게 해줘.
+```
+
+```text
+이 엑셀(협력사 클레임 현황)로 사내 앱 만들어줘. 협력사 × 월 매트릭스 현황판이랑 주간 PDF 리포트도 필요해.
+품질팀만 등록하고 다른 팀은 조회만.
+```
+
+```text
+work_review 처럼 팀별 주요 이슈 현황 앱을 만들고 싶어. 양식은 첨부한 주간회의 자료 엑셀이야.
+```
+
+### 6-2. 새 앱 — 자료 없이 지침만
+
+```text
+사내 교육 신청 · 이수 관리 웹앱을 NAS 에 올리고 싶어.
+각 팀이 신청하고, 인사팀 교육 담당만 승인할 수 있게 해줘.
+```
+
+```text
+사내 비품 대여 관리 앱 만들어줘. 대여 · 반납 · 연체 표시, 시놀로지 NAS 에 웹 방식으로 배포할 거야.
+```
+
+```text
+회의 결정사항과 후속 조치(담당 · 기한 · 완료 여부)를 팀별로 관리하는 사내 관리 앱 만들어줘.
+```
+
+### 6-3. 업종 · 부서별 예시
+
+```text
+[제조] 금형 수리 이력 관리 앱 — 금형 번호별 수리 내용 · 타수 · 다음 점검 예정일, 사진 첨부.
+[건설] 현장별 안전 점검 체크리스트 앱 — 현장 소장이 휴대폰으로 체크하고 사진을 올리면 본사 안전팀이 PC 로 확인.
+[물류] 반품 접수 · 처리 현황 앱 — 고객사 · 품목 · 사유 · 처리 단계, 칸반으로 단계 관리.
+[IT 서비스] 프로젝트 일정 관리 — 마일스톤 · WBS 간트 차트 · 칸반 보드 (이 저장소의 예시 2 와 같은 구성).
+[병원 행정] 의료기기 점검 · 교정 일정 관리 — 장비별 교정 주기와 만료 표시. (환자 정보는 넣지 않음)
+[영업] 견적 요청 · 진행 현황 — 고객사 · 담당 영업 · 예상 금액 · 단계, 월별 대시보드.
+[인사 · 총무] 법정 교육 이수 현황 — 직원별 이수 여부 · 만료일, 부서별 이수율.
+```
+
+### 6-4. 휴대폰 중심 앱
+
+```text
+현장 설비 이상 신고 앱 만들어줘. 작업자가 휴대폰으로 사진 찍어 등록하고, 보전팀은 PC 로 접수 · 처리해.
+휴대폰 하단 탭은 '신고하기 · 내 신고 · 처리 현황' 순서로.
+```
+
+### 6-5. 화면 추가 (기존 앱 또는 새 앱)
+
+```text
+이 앱에 WBS 간트 차트 화면 추가해줘. 마일스톤은 ◆ 로, 오늘 날짜 선 표시하고 지연된 작업은 빨간 테두리.
+```
+
+```text
+상태별 칸반 보드 화면 추가해줘. 카드를 끌어서 상태를 바꾸고, 권한 없는 팀은 서버에서 막아줘.
+```
+
+```text
+관리자용 대시보드 추가 — 팀별 진행 · 완료 건수, 월별 추이 차트, 지연 항목 목록.
+```
+
+```text
+회의실 대형 모니터에 띄울 조회 전용 상황판을 만들어줘. 화면 자동 순환.
+```
+
+### 6-6. 기존 앱 수정 (간단 수정 모드)
+
+```text
+사내 NAS 웹앱에 '협력사' 선택 필드 추가해줘. 옵션은 A사 · B사 · C사. 기존 데이터는 그대로 둬.
+```
+
+```text
+상태 옵션에 '보류' 를 추가하고, 목록 기본 정렬을 기한 오름차순으로 바꿔줘.
+```
+
+### 6-7. 배포 · 점검
+
+```text
+QA 통과했으니 테스트 NAS 에 올릴 ZIP 만들어줘.
+```
+
+```text
+테스트 NAS 에서 확인 끝났어. 운영 배포 진행해줘. 운영 폴더는 이미 있으니 업데이트 ZIP 으로.
+```
+
+```text
+이 앱 폴더를 독립 검증만 해줘. 휴대폰 화면 스크린샷도 확인하고 결함을 심각도별로 정리해줘.
+```
+
+```text
+NAS 에 올렸더니 '서버에 연결할 수 없습니다' 가 떠. check.php 결과 붙여 넣을게, 원인 찾아줘.
+```
+
+## 7. 설치
 
 **Claude Code — 플러그인 마켓플레이스**
 ```
@@ -92,15 +290,41 @@ cp -r gpt_park_Nas-webapp-harness/skills/nas-webapp-harness ~/.claude/skills/
 
 **Claude 앱** — `skills/nas-webapp-harness` 폴더를 ZIP 으로 묶어 Claude 앱의 스킬 설정에서 업로드합니다.
 
-설치 후 “이 엑셀로 사내 NAS 웹앱 만들어줘”, “work_review 처럼 사내 관리 앱 만들어줘”처럼 요청하면 됩니다.
+## 8. 빠른 시작 — 로컬 실행에서 NAS 배포까지
 
-### 요구사항
+하네스가 만든 앱 폴더에서:
 
-- 개발 PC: Python 3.8+ (선택: PHP 8.x CLI — PHP↔Python 동등성 테스트, Playwright — 휴대폰 화면 점검)
+```bash
+python set_admin_password.py      # 관리자 비밀번호 (해시만 저장 — 처음 한 번)
+앱실행.bat                         # 로컬 서버 → http://localhost:<devPort>/
+앱실행_테스트데이터.bat              # 가상 데이터로 실행 → http://localhost:<demoPort>/
+python build_nas_zip.py --test    # 테스트 NAS 용 ZIP (<앱>-test/, 가상 데이터, TEST 표시)
+python build_nas_zip.py           # 운영 ZIP — 최초설치용(빈 data) · 업데이트용(data 없음)
+```
+
+NAS 에서 (사람이 직접):
+
+1. DSM 패키지 센터 → **Web Station** + **PHP 8.x**, 웹 서비스 포털 백엔드는 **Apache 2.4** (`.htaccess` 동작)
+2. 압축을 푼 앱 폴더를 `/volume1/web/` 에 업로드
+3. SSH 로 권한 설정
+   ```bash
+   sudo chown -R http:http /volume1/web/<앱>
+   sudo chmod -R 755 /volume1/web/<앱>
+   sudo chmod -R 775 /volume1/web/<앱>/data
+   ```
+4. `http://<NAS>/<앱>/api/check.php` 진단이 모두 OK 인지 확인 → `check.php` 삭제
+5. `http://<NAS>/<앱>/data/config.json` 이 **403** 인지 확인 (데이터 직접 접근 차단)
+6. 이후 수정은 항상 **업데이트 ZIP** 만 올립니다 (운영 데이터 보호)
+
+자세한 순서와 자주 나는 문제는 [`reference/nas-deploy.md`](skills/nas-webapp-harness/reference/nas-deploy.md) 에 있습니다.
+
+## 9. 요구사항
+
+- 개발 PC: Python 3.8+ (선택: PHP 8.x CLI — PHP ↔ Python 동등성 테스트, Playwright — 휴대폰 화면 점검)
 - NAS: Synology DSM 7.x, Web Station (Apache 2.4 백엔드), PHP 7.4+ (8.x 권장)
-- 사용자 PC: Chrome/Edge 최신, 엑셀 기능용 CDN(`cdn.sheetjs.com`) 접근 — 막혀 있으면 라이브러리를 `app/lib/` 에 넣는 방식으로 변경
+- 사용자 PC: Chrome · Edge 최신, 엑셀 기능용 CDN(`cdn.sheetjs.com`) 접근 — 막혀 있으면 라이브러리를 앱에 포함
 
-### 폴더 구성
+## 10. 폴더 구성
 
 ```
 .claude-plugin/              plugin.json · marketplace.json
@@ -112,134 +336,42 @@ skills/nas-webapp-harness/
 ├── tools/                   static_checks.py · parity_test.py · mobile_check.py
 ├── checks/                  검증 체크리스트 A~F · 오류 복구표
 └── tests/test-plan.md       실행한 검증 기록 · 테스트 시나리오
-examples/project-schedule/   일정 관리 예시 (schema.json · 간트·칸반 화면 · 가상 데이터)
-docs/screenshots/            README 스크린샷
+examples/project-schedule/   예시 2 (schema.json · 간트·칸반 화면 · 가상 데이터)
+docs/screenshots/            README 스크린샷 (en/ = 영문판)
 ```
 
-### 참고
+## 11. 자주 묻는 질문
 
-- `work_review` 는 하네스 작성자의 사내 앱으로, 문서에 기준 구현으로 언급됩니다. 이 저장소에는 포함되지 않으며, 없어도 시작 골격과 reference 문서만으로 동작합니다.
-- 시작 골격의 검증(PHP↔Python 37단계 동등성 · 정적 점검 · ZIP 빌드 · 휴대폰 화면 점검)은 실행 기록이 `tests/test-plan.md` 에 있습니다. 에이전트 5개가 앱 하나를 끝까지 만드는 전체 시나리오는 아직 실행 기록이 없습니다.
-- 사내 네트워크용 앱을 전제로 합니다. 인터넷에 공개하려면 별도 보안 검토가 필요합니다.
+**Q. NAS 가 없으면 못 쓰나요?**
+개발 PC 에서 `dev_server.py` 로 그대로 돌아갑니다. 여러 사람이 함께 쓰려면 사내 서버(NAS 또는 PHP 가 되는 웹 서버)가 필요합니다.
 
-### 개발자
+**Q. DB 없이 JSON 파일로 괜찮나요?**
+부서 · 사내 업무 앱 규모(수십 명, 수천 건 수준)를 전제로 합니다. 파일 잠금 · 충돌 감지 · 자동 백업이 들어 있습니다. 훨씬 많은 데이터나 복잡한 집계가 필요하면 DB 를 쓰는 별도 설계가 맞습니다.
+
+**Q. 외부에서(집 · 출장지) 접속할 수 있나요?**
+기본은 사내망 전용입니다. 외부 공개(포트 개방 · DDNS 등)는 별도 보안 검토 후 결정하세요. VPN 으로 사내망에 들어오는 방식을 권장합니다.
+
+**Q. 화면 문구를 영어로 바꿀 수 있나요?**
+`schema.json` 의 라벨 · 옵션은 어떤 언어로든 쓸 수 있습니다. 골격의 공통 화면 문구(버튼 · 메뉴)는 한국어로 되어 있어서, 다른 언어가 필요하면 화면 파일을 함께 번역해야 합니다. 영문판 README 의 스크린샷은 이렇게 화면 문구를 영어로 바꾼 사본으로 찍었습니다.
+
+**Q. 만들어진 앱의 소유권은요?**
+만든 앱은 사용자의 것입니다. 이 저장소(하네스)는 MIT 라이선스입니다.
+
+## 12. 한계와 주의 사항
+
+- 스킬 문서와 생성되는 명세 · 화면 문구는 한국어 기준입니다.
+- `work_review` 는 하네스 작성자의 사내 앱으로 문서에 기준 구현으로 언급되지만, 이 저장소에는 포함되지 않습니다. 시작 골격과 reference 문서만으로 동작합니다.
+- 시작 골격의 검증(동등성 · 정적 점검 · ZIP 빌드 · 휴대폰 화면)과 예시 2 의 점검 기록은 [`tests/test-plan.md`](skills/nas-webapp-harness/tests/test-plan.md) 와 [`examples/project-schedule/README.md`](examples/project-schedule/README.md) 에 있습니다. 에이전트 5개가 앱 하나를 처음부터 끝까지 만드는 전체 시나리오는 아직 실행 기록이 없습니다.
+- 플러그인 마켓플레이스 설치 명령은 저장소 구성에 맞춰 작성했습니다. 설치가 안 되면 스킬 폴더 복사 방식을 쓰세요.
+
+---
+
+## 개발자
 
 **GPT PARK**
 - 유튜브: https://www.youtube.com/@AIFACT-GPTPARK
 - 공식 사이트: https://gptparkai.com/
 
-### 라이선스
-
-[MIT](LICENSE) © 2026 GPT PARK
-
----
-
-## English
-
-A Claude skill (plugin) that turns work instructions and spreadsheets/forms into an **internal business web app**, then packages it as a ZIP for deployment to a **Synology NAS** without Docker.
-Five agents (spec · backend · frontend · independent QA · packager) split the work, with three human approval gates.
-
-> The skill's documents and generated apps are written in Korean.
-
-### What the generated app looks like
-
-| Part | Details |
-|---|---|
-| Frontend | Plain HTML/JavaScript with no build step |
-| Backend | A single PHP file (`api/app.php`) — no Docker, no database |
-| Storage | `data/*.json` with file locking and automatic backups (30 per file) |
-| Local testing | `dev_server.py` — Python standard library only, same API contract as the PHP server |
-| App definition | One `api/schema.json`, read by PHP, Python and the frontend |
-
-Editing `schema.json` alone gives a working app with list, create/edit, detail + notes, Excel export/bulk import, access log, audit history, admin screen and a **dedicated mobile UI**.
-
-### Screenshots
-
-The starter template (`templates/starter/`) running with the harness's demo data. All teams, names, tasks and projects are fictional; mobile shots use iPhone emulation.
-
-#### Example 1 — Work requests (starter schema)
-
-**PC — list view**
-
-![PC list view](docs/screenshots/pc-list.png)
-
-**Mobile — dedicated UI, switched automatically**
-
-<table>
-<tr>
-<td align="center"><img src="docs/screenshots/mobile-login.png" width="200"><br><sub>Sign-in</sub></td>
-<td align="center"><img src="docs/screenshots/mobile-home.png" width="200"><br><sub>Home summary</sub></td>
-<td align="center"><img src="docs/screenshots/mobile-list.png" width="200"><br><sub>Card list</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="docs/screenshots/mobile-detail.png" width="200"><br><sub>Detail</sub></td>
-<td align="center"><img src="docs/screenshots/mobile-form.png" width="200"><br><sub>Create</sub></td>
-<td align="center"><img src="docs/screenshots/mobile-audit.png" width="200"><br><sub>Audit history (admin)</sub></td>
-</tr>
-</table>
-
-#### Example 2 — Project schedule: milestones · WBS Gantt · Kanban (IT services company)
-
-Built by adding just two files to the starter: [`schema.json`](examples/project-schedule/schema.json) and a custom view, [`schedule.js`](examples/project-schedule/schedule.js). No server code was changed. See [`examples/project-schedule`](examples/project-schedule/) for details.
-
-**📅 Schedule — milestone cards (D-day) + WBS Gantt chart** (phase summary bars · progress bars · ◆ milestones · today line · overdue marking)
-
-![Milestones and WBS Gantt](docs/screenshots/ps-gantt.png)
-
-**🗂 Kanban — To do · In progress · Review · Done** (drag a card to change its status; permissions are enforced by the server)
-
-![Kanban board](docs/screenshots/ps-kanban.png)
-
-<table>
-<tr>
-<td align="center"><img src="docs/screenshots/ps-mobile-gantt.png" width="200"><br><sub>Mobile — milestones and schedule bars</sub></td>
-<td align="center"><img src="docs/screenshots/ps-mobile-kanban.png" width="200"><br><sub>Mobile — Kanban cards by status</sub></td>
-</tr>
-</table>
-
-### Workflow
-
-```
-Instructions + spreadsheet → ① Spec → [Approval ①] → ② Backend ∥ ③ Frontend → ④ Independent QA → [Approval ②]
-          → ⑤ Test ZIP → (human tests on a test NAS folder) → [Approval ③] → ⑤ Production ZIP
-```
-
-Setting the admin password, uploading to the NAS and setting folder permissions over SSH are always done **by a human**. Agents never connect to the NAS.
-
-### Installation
-
-**Claude Code — plugin marketplace**
-```
-/plugin marketplace add muzbox1973/gpt_park_Nas-webapp-harness
-/plugin install nas-webapp-harness@gpt-park-nas-webapp-harness
-```
-
-**Claude Code — copy into your skills folder**
-```bash
-git clone https://github.com/muzbox1973/gpt_park_Nas-webapp-harness
-cp -r gpt_park_Nas-webapp-harness/skills/nas-webapp-harness ~/.claude/skills/
-```
-
-**Claude app** — zip the `skills/nas-webapp-harness` folder and upload it in the Claude app's skill settings.
-
-### Requirements
-
-- Dev PC: Python 3.8+ (optional: PHP 8.x CLI for PHP↔Python parity tests, Playwright for mobile UI checks)
-- NAS: Synology DSM 7.x, Web Station (Apache 2.4 backend), PHP 7.4+ (8.x recommended)
-- User PCs: latest Chrome/Edge, CDN access (`cdn.sheetjs.com`) for Excel features
-
-### Notes
-
-- `work_review`, mentioned in the docs as the reference implementation, is the author's internal app and is not included. The skill works with the starter template and reference docs alone.
-- Validation of the starter template is recorded in `tests/test-plan.md`. The full five-agent scenario has not yet been run end to end.
-- Designed for apps on an internal network. Exposing them to the internet needs a separate security review.
-
-### Developer
-
-**GPT PARK**
-- YouTube: https://www.youtube.com/@AIFACT-GPTPARK
-- Website: https://gptparkai.com/
-
-### License
+## 라이선스
 
 [MIT](LICENSE) © 2026 GPT PARK
