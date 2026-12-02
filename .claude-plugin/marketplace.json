@@ -1,0 +1,14 @@
+{
+  "name": "gpt-park-nas-webapp-harness",
+  "owner": {
+    "name": "muzbox (GPT PARK)"
+  },
+  "plugins": [
+    {
+      "name": "nas-webapp-harness",
+      "source": "./",
+      "description": "사내 업무 웹앱(HTML/JS + PHP 단일 API + JSON 저장)을 만들고 시놀로지 NAS Web Station 배포 ZIP까지 만드는 5-에이전트 하네스",
+      "version": "2.0.0"
+    }
+  ]
+}

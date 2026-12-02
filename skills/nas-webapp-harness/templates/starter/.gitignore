@@ -1,0 +1,23 @@
+# 운영 데이터 · 비밀키 (서버에서 생성 — 저장소에 올리지 않음)
+data/*
+!data/.htaccess
+!data/attachments/
+!data/backup/
+data/attachments/*
+data/backup/*
+!data/attachments/.gitkeep
+!data/backup/.gitkeep
+
+# 관리자 비밀번호 해시 (set_admin_password.py 로 PC 마다 생성)
+api/_admin.php
+secrets*
+
+# 로컬 전용
+demo_data/
+dist/
+_removed_*/
+_legacy_*/
+.claude/
+__pycache__/
+*.pyc
+Thumbs.db

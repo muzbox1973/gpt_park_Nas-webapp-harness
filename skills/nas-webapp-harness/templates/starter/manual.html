@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사용자 매뉴얼</title>
+<style>
+body{margin:0;background:#f4f5f7;color:#1d2330;font:15px/1.7 "Pretendard","Malgun Gothic",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:18px;margin:32px 0 8px;padding-top:12px;border-top:1px solid #e3e6eb}
+.lead{color:#6b7280}
+.box{background:#fff;border:1px solid #e3e6eb;border-radius:8px;padding:14px 18px;margin:10px 0}
+kbd{background:#eef2f7;border-radius:4px;padding:0 6px;font-size:13px}
+table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border:1px solid #e3e6eb;padding:6px 10px;text-align:left}
+a.back{display:inline-block;margin-bottom:12px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← 앱으로 돌아가기</a>
+<h1>{{앱 제목}} 사용자 매뉴얼</h1>
+<p class="lead">{{이 앱으로 무엇을 하는지 한 문장}}</p>
+
+<h2>1. 처음 접속하기</h2>
+<div class="box">
+<ol>
+<li>주소 <b>http://&lt;NAS&gt;/{{slug}}/</b> 를 크롬 또는 엣지로 엽니다.</li>
+<li><b>접속자 확인</b> 창에서 팀을 고르고 이름을 입력합니다. 🔒 표시가 있는 팀은 팀 비밀번호가 필요합니다.</li>
+<li>한 번 접속하면 이 PC 에 저장되어 다음부터 자동으로 접속합니다.</li>
+</ol>
+</div>
+
+<h2>2. 등록 · 수정</h2>
+<div class="box">
+<ul>
+<li>목록 오른쪽 위 <b>＋ 등록</b> → 항목 입력 → <b>저장</b>. 별표(*)는 필수 항목입니다.</li>
+<li>등록팀은 접속한 팀으로 자동 지정됩니다. 다른 팀 항목은 볼 수만 있습니다.</li>
+<li>목록에서 줄을 누르면 상세 창이 열립니다. 우리 팀 항목은 <b>수정 · 삭제</b>할 수 있습니다.</li>
+<li>다른 사람이 먼저 고친 항목을 저장하면 “다른 사람이 먼저 수정했습니다” 안내가 나옵니다. 새로고침 후 다시 저장하세요.</li>
+</ul>
+</div>
+
+<h2>3. 메모 · 진행사항</h2>
+<div class="box">상세 창 아래 입력칸에 진행 내용을 적고 <b>메모 등록</b>을 누릅니다. 어느 팀이든 남길 수 있고, 지울 때는 본인이 쓴 것만 지울 수 있습니다.</div>
+
+<h2>4. 검색 · 엑셀</h2>
+<div class="box">
+<ul>
+<li>검색칸은 모든 항목과 메모 내용을 함께 찾습니다. 구분 · 상태 등 선택 상자로 걸러 볼 수 있습니다.</li>
+<li><b>⬇ 엑셀 저장</b>: 지금 화면에 보이는 목록을 엑셀 파일로 받습니다.</li>
+<li><b>📥 엑셀 일괄 등록</b>(관리자): 첫 줄(머리글)이 화면의 항목 이름과 같은 엑셀을 고르면 미리보기 후 한 번에 등록됩니다. 기존 데이터는 그대로 두고 추가만 합니다.</li>
+</ul>
+</div>
+
+<h2>5. 휴대폰에서 쓰기</h2>
+<div class="box">
+<ul>
+<li>사내 와이파이에 연결한 휴대폰에서 같은 주소를 열면 휴대폰 화면으로 자동으로 바뀝니다.</li>
+<li>아래쪽 <b>🏠 홈</b>에서 우리 팀 건수와 다른 팀이 남긴 최근 메모를 봅니다. 숫자 카드를 누르면 우리 팀 목록으로 갑니다.</li>
+<li>목록 화면 오른쪽 아래 <b>＋</b> 로 등록, 카드를 누르면 상세 · 메모. 휴대폰의 <b>뒤로가기</b>를 누르면 열린 창이 닫힙니다.</li>
+<li><b>☰ 더보기</b>: 접속자 변경 · 관리자 접속 · 접속 현황 · 매뉴얼 · <b>PC 화면으로 보기</b>(되돌아올 때는 오른쪽 아래 📱 버튼).</li>
+</ul>
+</div>
+
+<h2>6. 관리자</h2>
+<div class="box">
+<ul>
+<li>상단 🔑 → 관리자 비밀번호 (관리 담당자에게 문의). ‘관리자 PC로 저장’을 켜면 90일 동안 자동 접속합니다. 공용 PC 에서는 끄세요.</li>
+<li>⚙️ 관리자: 앱 제목 · 팀 추가/수정 · 팀 비밀번호 설정, 전체 데이터 백업.</li>
+<li>📜 사용 이력: 누가 언제 무엇을 바꿨는지, 삭제된 내용까지 확인할 수 있습니다.</li>
+</ul>
+</div>
+
+<h2>7. 자주 묻는 질문</h2>
+<table>
+<tr><th>증상</th><th>해결</th></tr>
+<tr><td>“서버에 연결할 수 없습니다”</td><td>사내망 연결 확인 후 새로고침. 계속되면 관리 담당자에게 연락</td></tr>
+<tr><td>엑셀 버튼이 동작하지 않음</td><td>인터넷(CDN) 접속이 막혀 있는지 확인</td></tr>
+<tr><td>자동 접속이 안 되고 비밀번호를 다시 물음</td><td>팀 비밀번호가 바뀜 → 새 비밀번호로 한 번 입력</td></tr>
+<tr><td>다른 PC 에서 내 이름이 안 보임</td><td>접속 정보는 PC(브라우저)마다 따로 저장됩니다</td></tr>
+<tr><td>휴대폰에서 접속이 안 됨</td><td>사내 와이파이에 연결했는지 확인 (LTE 로는 접속할 수 없습니다)</td></tr>
+</table>
+</main>
+</body>
+</html>

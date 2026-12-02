@@ -1,0 +1,7 @@
+# data 폴더 직접 접근 차단 — 모든 조회/다운로드는 api/app.php 경유
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

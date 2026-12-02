@@ -1,0 +1,16 @@
+# 앱 폴더의 문서·개발용 파일 웹 열람 차단 (설치 가이드 등에 관리 정보가 있을 수 있음)
+<FilesMatch "(\.(txt|md|py|bat|zip|bak|log)$|^secrets)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 화면 파일은 항상 새 버전 확인 (휴대폰 등이 예전 파일을 쓰지 않도록) — 바뀌지 않았으면 304
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

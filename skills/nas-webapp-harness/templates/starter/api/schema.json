@@ -1,0 +1,40 @@
+{
+  "app": {
+    "slug": "workreq",
+    "title": "업무 요청 관리",
+    "devPort": 8765,
+    "demoPort": 8780,
+    "requireName": true
+  },
+  "defaults": {
+    "teams": [
+      { "id": "pm", "name": "생산관리팀", "div": "생산본부" },
+      { "id": "qa", "name": "품질보증팀", "div": "품질본부" },
+      { "id": "it", "name": "정보운영팀", "div": "관리부문" }
+    ]
+  },
+  "collections": {
+    "requests": {
+      "label": "업무 요청",
+      "ownerField": "teamId",
+      "titleField": "title",
+      "sort": "-date",
+      "listColumns": ["date", "teamId", "kind", "priority", "status", "title", "due", "owner"],
+      "fields": [
+        { "key": "title",    "label": "제목",     "type": "text",     "required": true, "max": 120 },
+        { "key": "teamId",   "label": "등록팀",   "type": "team",     "required": true },
+        { "key": "date",     "label": "등록일",   "type": "date",     "required": true },
+        { "key": "kind",     "label": "구분",     "type": "select",   "options": ["개선", "지원", "점검"] },
+        { "key": "priority", "label": "중요도",   "type": "select",   "options": ["일반", "중요", "긴급"] },
+        { "key": "status",   "label": "상태",     "type": "select",   "options": ["진행중", "보류", "완료"] },
+        { "key": "due",      "label": "기한",     "type": "date" },
+        { "key": "owner",    "label": "담당자",   "type": "text",     "max": 40 },
+        { "key": "helpTeams","label": "협조 팀",  "type": "multi",    "source": "teams" },
+        { "key": "qty",      "label": "수량",     "type": "number" },
+        { "key": "urgentFix","label": "즉시 조치","type": "bool" },
+        { "key": "detail",   "label": "내용",     "type": "longtext", "max": 5000 },
+        { "key": "files",    "label": "첨부",     "type": "files" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+══════════════════════════════════════════════════════════════
+  {{TITLE}} — 시놀로지 NAS 설치 가이드   (앱 폴더: /volume1/web/{{SLUG}}/)
+══════════════════════════════════════════════════════════════
+※ 이 파일은 NAS 에 올리지 마세요 (관리 정보가 들어갈 수 있음 · 관리자 PC 에만 보관)
+
+[ 사전 요구사항 ]
+  ◦ Synology DSM 7.x, 패키지 센터: Web Station + PHP 7.4 이상 (8.x 권장)
+  ◦ 사용자 PC 브라우저: Chrome / Edge 최신
+  ◦ 사용자 PC 에서 인터넷(CDN) 접근 가능: cdn.sheetjs.com (엑셀) — 앱이 쓰는 CDN 은 README 참고
+  ◦ Docker / Container Manager 는 쓰지 않음 — Web Station 의 웹 폴더에 파일만 올리는 방식
+
+
+[ 1단계 ] Web Station + PHP
+  1) Web Station → 웹 서비스 포털 → 기본 서비스(또는 가상 호스트)
+     - 백엔드: Apache 2.4 권장 (.htaccess 로 data 폴더·문서 파일 접근 차단)
+     - PHP 8.x 프로파일
+  2) 앱 루트의 .user.ini 가 업로드 용량(25MB) 등 PHP 설정을 자동 적용 (최대 5분 후 반영)
+
+
+[ 2단계 ] 파일 업로드 (File Station 또는 SMB)
+  개발 PC 에서  python build_nas_zip.py  →  dist\ 에 ZIP 두 개
+    ① *_NAS_최초설치_YYYYMMDD.zip  — data 폴더 포함(빈 폴더). 처음 설치할 때 한 번만
+    ② *_NAS_업데이트_YYYYMMDD.zip  — data 폴더 없음. 이후 수정 반영은 항상 이것만
+       → 운영 데이터(data 폴더)를 덮어쓸 위험 없음
+    ※ 이미 운영 중인 NAS 에 ① 을 다시 올리지 말 것
+
+  압축을 풀면 {{SLUG}}/ 폴더 하나 → /volume1/web/ 아래에 폴더째 업로드
+    /volume1/web/{{SLUG}}/
+    ├── index.html  (그 밖의 *.html)
+    ├── .htaccess  .user.ini        (숨김 파일 — 함께 올라갔는지 확인)
+    ├── app/                        화면 스크립트
+    ├── api/app.php                 서버 API
+    ├── api/schema.json             화면·데이터 정의
+    ├── api/_admin.php              관리자 비밀번호 해시 (평문 아님)
+    ├── api/check.php               설치 진단 (확인 후 삭제)
+    └── data/                       ★ 최초 설치 때만 — 업데이트 때는 건드리지 않음
+
+  ※ 올리지 말 것: *.py, *.bat, demo_data/, dist/, README.md, 이 설치 가이드
+
+
+[ 3단계 ] 폴더 권한 ★필수★ (SSH — 제어판 → 터미널 및 SNMP → SSH 활성화)
+    sudo chown -R http:http /volume1/web/{{SLUG}}
+    sudo chmod -R 755 /volume1/web/{{SLUG}}
+    sudo chmod -R 775 /volume1/web/{{SLUG}}/data
+
+
+[ 4단계 ] 접속 확인
+  http://<NAS_IP>/{{SLUG}}/api/check.php   ← 설치 진단 — 모두 OK 확인 후 check.php 삭제
+  http://<NAS_IP>/{{SLUG}}/                ← 앱
+  http://<NAS_IP>/{{SLUG}}/data/config.json ← 403 Forbidden 이 나와야 정상 (데이터 직접 접근 차단)
+
+
+[ 5단계 ] 초기 설정 (관리자)
+  1) 상단 🔑 → 관리자 비밀번호 (개발 PC 에서 set_admin_password.py 로 정한 값 — 이 문서에 적지 말 것)
+  2) ⚙️ 관리자 → 앱 제목 · 팀 확인/수정 → 💾 설정 저장
+  3) 기존 엑셀이 있으면 각 메뉴의 📥 엑셀 일괄 등록 (머리글 = 필드 이름)
+  4) 필요한 팀만 팀 비밀번호 설정 → 팀 담당자에게 전달
+
+
+[ 업데이트 ]
+  python build_nas_zip.py → ② 업데이트 ZIP 의 {{SLUG}}/ 폴더 내용을 덮어쓰기 → 브라우저 새로고침
+  (권한이 바뀌었으면 3단계 chown 한 번 더)
+
+
+[ 테스트 버전 (운영과 분리) ]
+  python build_nas_zip.py --test → {{SLUG}}-test/ 폴더를 /volume1/web/ 에 업로드
+    sudo chown -R http:http /volume1/web/{{SLUG}}-test
+    sudo chmod -R 775 /volume1/web/{{SLUG}}-test/data
+  http://<NAS_IP>/{{SLUG}}-test/   ← 우측 하단 'TEST 중' 표시 · 가상 데이터
+  운영과 데이터 · 비밀키 · 브라우저 저장 정보가 모두 분리됨
+  data/TEST_MODE 파일이 테스트 표시 스위치 — 운영 data 폴더에는 절대 두지 말 것
+
+
+[ 백업 · 복구 ]
+  ◦ 저장할 때마다 data/backup/<파일>_YYYYMMDD_HHMMSS.json (파일별 최근 30개)
+  ◦ 복구: 원하는 백업을 data/<파일>.json 으로 복사
+  ◦ 서버 이전: data/ 폴더 전체(_auth.php 포함)를 그대로 복사
+  ◦ 정기 백업: DSM Hyper Backup 으로 /web/{{SLUG}}/data 포함 권장
+
+
+[ 비밀번호를 잊었을 때 ]
+  관리자: 개발 PC 에서 python set_admin_password.py → 업데이트 ZIP 다시 만들어 업로드
+  팀: 관리자 화면에서 재설정
