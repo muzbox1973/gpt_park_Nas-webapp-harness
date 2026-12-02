@@ -1,0 +1,36 @@
+{
+  "app": { "slug": "projects", "title": "프로젝트 관리", "devPort": 8770, "demoPort": 8785, "requireName": true },
+  "defaults": {
+    "teams": [
+      { "id": "dev", "name": "개발팀", "div": "기술본부" },
+      { "id": "pe", "name": "생산기술팀", "div": "기술본부" },
+      { "id": "qa", "name": "품질보증팀", "div": "품질본부" },
+      { "id": "it", "name": "정보운영팀", "div": "관리부문" }
+    ]
+  },
+  "collections": {
+    "projects": {
+      "label": "프로젝트",
+      "ownerField": "teamId",
+      "titleField": "name",
+      "sort": "-due",
+      "listColumns": ["code", "name", "teamId", "stage", "health", "progress", "pm", "start", "due"],
+      "fields": [
+        { "key": "code",     "label": "코드",     "type": "text", "required": true, "max": 20, "demo": ["PJ-2601", "PJ-2602", "PJ-2603", "PJ-2604", "PJ-2605", "PJ-2606", "PJ-2607", "PJ-2608"] },
+        { "key": "name",     "label": "프로젝트명", "type": "text", "required": true, "max": 120, "demo": ["신규 차종 하네스 개발", "조립 라인 자동화", "검사 설비 교체", "MES 화면 개선", "포장 사양 표준화", "공정 불량 저감", "설비 예지보전 시범", "사내 문서 전산화"] },
+        { "key": "teamId",   "label": "주관팀",   "type": "team", "required": true },
+        { "key": "stage",    "label": "단계",     "type": "select", "options": ["기획", "설계", "개발", "검증", "양산 이관", "종료"] },
+        { "key": "health",   "label": "상태",     "type": "select", "options": ["정상", "주의", "지연", "보류"] },
+        { "key": "priority", "label": "중요도",   "type": "select", "options": ["보통", "높음", "최우선"] },
+        { "key": "progress", "label": "진척률(%)", "type": "number" },
+        { "key": "pm",       "label": "PM",       "type": "text", "max": 40 },
+        { "key": "start",    "label": "시작일",   "type": "date" },
+        { "key": "due",      "label": "완료 목표일", "type": "date", "required": true },
+        { "key": "partners", "label": "참여 팀",  "type": "multi", "source": "teams" },
+        { "key": "milestone","label": "다음 마일스톤", "type": "text", "max": 80, "demo": ["설계 검토 회의", "시작품 제작", "고객 승인", "파일럿 생산", "양산 이관 회의", "최종 보고"] },
+        { "key": "risk",     "label": "이슈·리스크", "type": "longtext", "max": 3000 },
+        { "key": "files",    "label": "첨부",     "type": "files" }
+      ]
+    }
+  }
+}

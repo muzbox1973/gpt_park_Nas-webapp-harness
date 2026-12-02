@@ -25,7 +25,9 @@
 
 ### 스크린샷
 
-시작 골격(`templates/starter/`)을 하네스의 가상 데이터로 실행한 화면입니다. 팀·이름·업무는 모두 가상 값이고, 휴대폰 화면은 `tools/mobile_check.py` 가 iPhone 에뮬레이션으로 찍은 것입니다.
+시작 골격(`templates/starter/`)을 하네스의 가상 데이터로 실행한 화면입니다. 팀·이름·업무·프로젝트는 모두 가상 값이고, 휴대폰 화면은 iPhone 에뮬레이션으로 찍었습니다(예시 1은 `tools/mobile_check.py` 결과).
+
+#### 예시 1 — 업무 요청 관리 (골격 기본 스키마)
 
 **PC — 목록 화면**
 
@@ -43,6 +45,21 @@
 <td align="center"><img src="docs/screenshots/mobile-detail.png" width="200"><br><sub>상세</sub></td>
 <td align="center"><img src="docs/screenshots/mobile-form.png" width="200"><br><sub>등록</sub></td>
 <td align="center"><img src="docs/screenshots/mobile-audit.png" width="200"><br><sub>사용 이력(관리자)</sub></td>
+</tr>
+</table>
+
+#### 예시 2 — 프로젝트 관리 (`schema.json` 만 교체)
+
+코드 수정 없이 [`examples/project-management/schema.json`](examples/project-management/schema.json) 하나만 바꿔 만든 화면입니다. 단계 · 상태 · 진척률 · PM · 일정 · 참여 팀 · 리스크 필드와 메모(진행사항)가 그대로 동작합니다.
+
+![프로젝트 관리 — PC 목록](docs/screenshots/pm-pc-list.png)
+
+![프로젝트 관리 — PC 상세·메모](docs/screenshots/pm-pc-detail.png)
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/pm-mobile-list.png" width="200"><br><sub>휴대폰 — 프로젝트 목록</sub></td>
+<td align="center"><img src="docs/screenshots/pm-mobile-detail.png" width="200"><br><sub>휴대폰 — 진행사항 메모</sub></td>
 </tr>
 </table>
 
@@ -91,6 +108,8 @@ skills/nas-webapp-harness/
 ├── tools/                   static_checks.py · parity_test.py · mobile_check.py
 ├── checks/                  검증 체크리스트 A~F · 오류 복구표
 └── tests/test-plan.md       실행한 검증 기록 · 테스트 시나리오
+examples/project-management/ 프로젝트 관리 예시 schema.json
+docs/screenshots/            README 스크린샷
 ```
 
 ### 참고
@@ -132,7 +151,9 @@ Editing `schema.json` alone gives a working app with list, create/edit, detail +
 
 ### Screenshots
 
-The starter template (`templates/starter/`) running with the harness's demo data. All teams, names and tasks are fictional; the mobile shots were taken by `tools/mobile_check.py` with iPhone emulation.
+The starter template (`templates/starter/`) running with the harness's demo data. All teams, names, tasks and projects are fictional; mobile shots use iPhone emulation (Example 1 comes from `tools/mobile_check.py`).
+
+#### Example 1 — Work requests (starter schema)
 
 **PC — list view**
 
@@ -150,6 +171,21 @@ The starter template (`templates/starter/`) running with the harness's demo data
 <td align="center"><img src="docs/screenshots/mobile-detail.png" width="200"><br><sub>Detail</sub></td>
 <td align="center"><img src="docs/screenshots/mobile-form.png" width="200"><br><sub>Create</sub></td>
 <td align="center"><img src="docs/screenshots/mobile-audit.png" width="200"><br><sub>Audit history (admin)</sub></td>
+</tr>
+</table>
+
+#### Example 2 — Project management (only `schema.json` swapped)
+
+Built without code changes by replacing a single file, [`examples/project-management/schema.json`](examples/project-management/schema.json). Stage, health, progress, PM, schedule, partner teams, risk fields and progress notes all work out of the box.
+
+![Project management — PC list](docs/screenshots/pm-pc-list.png)
+
+![Project management — PC detail and notes](docs/screenshots/pm-pc-detail.png)
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/pm-mobile-list.png" width="200"><br><sub>Mobile — project list</sub></td>
+<td align="center"><img src="docs/screenshots/pm-mobile-detail.png" width="200"><br><sub>Mobile — progress notes</sub></td>
 </tr>
 </table>
 
